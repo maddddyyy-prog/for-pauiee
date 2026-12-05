@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For my Pauie 💌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<style>
+:root{--cream:#fff7ef;--pink:#f7d9de;--rose:#c98a96;--deep:#a85d6c;--ink:#4a2f35;--soft:#8c6a71;--paper:#fffdf9;--shadow:rgba(120,60,75,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:18px;line-height:1.6;
+background:radial-gradient(circle at 15% 10%,#fde8ea 0,transparent 45%),radial-gradient(circle at 85% 90%,#f6dfe2 0,transparent 45%),var(--cream);
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{text-align:center;padding:56px 22px 8px}
+h1{font-family:"Snell Roundhand","Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-weight:400;font-size:clamp(2.6rem,9vw,4.4rem);margin:0;color:var(--deep);line-height:1.15}
+.sub{font-style:italic;color:var(--soft);margin:10px 0 0;font-size:1.15rem}
+.hint{display:inline-block;margin-top:20px;padding:6px 18px;border-radius:30px;background:var(--pink);color:var(--deep);font-size:1rem;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px 26px;max-width:1000px;margin:40px auto 30px;padding:0 24px}
+.card{all:unset;display:block;cursor:pointer;text-align:center;opacity:0;animation:in .6s ease forwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+.card:focus-visible .env{outline:3px solid var(--deep);outline-offset:4px}
+.env{position:relative;height:150px;border-radius:10px;background:linear-gradient(160deg,#fbe4e7,var(--pink));box-shadow:0 8px 18px var(--shadow);transition:transform .3s,box-shadow .3s;transform:rotate(var(--r))}
+.card:hover .env,.card:focus-visible .env{transform:translateY(-8px) rotate(0);box-shadow:0 16px 26px var(--shadow)}
+.fold{position:absolute;inset:0;border-radius:10px;background:linear-gradient(to bottom right,transparent 49.4%,rgba(201,138,150,.35) 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.4%,rgba(201,138,150,.35) 50%) right/50% 100% no-repeat}
+.flap{position:absolute;top:0;left:0;right:0;height:64%;background:linear-gradient(#f3c9d0,#efbcc5);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .4s;filter:drop-shadow(0 2px 2px rgba(0,0,0,.08))}
+.card:hover .flap,.card:focus-visible .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-size:20px;box-shadow:0 3px 6px var(--shadow);transition:opacity .3s}
+.card:hover .seal{opacity:0}
+.read .seal{background:var(--rose)}
+.lbl{display:block;margin-top:14px;color:var(--ink);font-size:1.05rem;font-style:italic}
+.modal{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(74,47,53,.55);backdrop-filter:blur(3px);padding:calc(22px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));z-index:20}
+.modal.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.paper{position:relative;width:100%;max-width:580px;margin:auto;background:var(--paper);border-radius:14px;padding:44px 32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:open .6s cubic-bezier(.2,.8,.3,1);
+border-top:8px solid var(--rose)}
+@keyframes open{from{opacity:0;transform:translateY(60px) scale(.92) rotateX(25deg)}}
+.em{font-size:2rem;display:block;text-align:center}
+.paper h2{font-family:"Snell Roundhand","Segoe Script","Brush Script MT","Lucida Handwriting",cursive;font-weight:400;color:var(--deep);text-align:center;font-size:clamp(1.7rem,6vw,2.3rem);margin:4px 0 22px;line-height:1.2}
+.body p{margin:0 0 15px;white-space:pre-line}
+.sign{margin-top:22px;text-align:right;color:var(--deep);font-style:italic}
+.x{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:var(--pink);color:var(--deep);font-size:1.4rem;cursor:pointer;transition:transform .2s}
+.x:hover{transform:rotate(90deg)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}
+.nav button{font:inherit;font-size:.95rem;padding:9px 16px;border:0;border-radius:30px;background:var(--pink);color:var(--deep);cursor:pointer;transition:transform .2s,background .2s}
+.nav button:hover:not(:disabled){transform:translateY(-2px);background:#f2c6cd}
+.nav button:disabled{opacity:.35;cursor:default}
+.count{color:var(--soft);font-size:.9rem}
+footer{text-align:center;color:var(--soft);font-style:italic;padding:10px 20px 44px;font-size:.95rem}
+@media(max-width:480px){.paper{padding:44px 22px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1}}
+</style>
+</head>
+<body>
+<header>
+<h1>For my Pauie 💌</h1>
+<p class="sub">A little something for you, whenever you need it.</p>
+<span class="hint">Pick an envelope, babyyy ♡</span>
+</header>
+<main class="grid" id="grid"></main>
+<footer>Happy first anniversary · 5 December 2026 · Auckland → Wellington</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="lt">
+<div class="paper">
+<button class="x" id="close" aria-label="Close letter">×</button>
+<span class="em" id="le"></span>
+<h2 id="lt"></h2>
+<div class="body" id="lb"></div>
+<div class="sign" id="ls"></div>
+<div class="nav"><button id="prev">← Previous</button><span class="count" id="ct"></span><button id="next">Next →</button></div>
+</div>
+</div>
+
+<script>
+/* ===== Edit your letters here. Blank line = new paragraph. ===== */
+var letters = [
+{emoji:"💗",label:"When you miss me",title:"When you miss me",body:
+`babyyy, I miss you too. like genuinely, I wish I could just come over and spend the day with you. I miss being able to hug you whenever I want, sit next to you and just do absolutely nothing together. sometimes texting you that I miss you just doesn't cut it yk? I want the actual you, not a screen 😭
+
+I hope I get to see you soon. And when I do, you're getting the longest hug ever. no escaping.`,sign:""},
+
+{emoji:"🌧️",label:"When you've had a bad day",title:"When you've had a bad day",body:
+`heyy pauie. had a rough day huh? come hereee.
+
+I don't know what happened today, but I hope you don't let it ruin your whole day or make you think badly about yourself. If you wanna tell me about it, you can. If you don't feel like talking about it, that's okay too.
+
+And please don't feel like you have to act all happy around me. You can have bad days, you can be upset, you can complain about literally everything. I won't mind. I just hope tomorrow treats you a little better, my girl. love youuu.`,sign:""},
+
+{emoji:"🌙",label:"When you can't sleep",title:"When you can't sleep",body:
+`WHY ARE YOU STILL AWAKE 😭😭
+
+okay but seriously, I wish I could be there with you rn. I wonder what we'd even be doing. Probably talking about the most random things until one of us starts getting sleepy.
+
+Anyway, put your phone down soon, okay? Don't spend another hour scrolling. Get some rest, babyyy. We can talk tomorrow. Goodnightyy, mwamwamwaa.`,sign:""},
+
+{emoji:"🥺",label:"When you feel insecure",title:"When you feel insecure",body:
+`pauie, I really wish you wouldn't be so hard on yourself sometimes.
+
+I know I can't magically make you see yourself the way I see you, and I know me telling you you're pretty won't suddenly make every insecurity disappear. But I mean it when I say I love the way you look. I love your smile, your face, all of it.
+
+You don't have to compete with anyone or look like someone else. And you definitely don't need to convince me that you're worth loving. You're already my girl. sillyhead.`,sign:""},
+
+{emoji:"❤️",label:"When you need a reminder of us",title:"When you need a reminder of us",body:
+`ONE YEAR. BRO WHAT 😭
+
+It's actually crazy thinking about how much has happened since we got together. We've had so many little moments that probably wouldn't mean much to anyone else, but I know I'll remember them.
+
+Obviously, we haven't always agreed on everything. We've had our arguments and moments where understanding each other wasn't exactly easy. But I don't want us to give up on communicating just because things get difficult sometimes.
+
+I still want all the ordinary stuff with you. More games, more movie nights, more random conversations, more time together. And hopefully a lot less staring at each other through screens.
+
+I'm happy I get to call you my girlfriend. Happy anniversary, Pauie. ❤️`,sign:""},
+
+{emoji:"😭",label:"When you need a laugh",title:"When you need a laugh",body:
+`okay first of all, why are you sad? who do I need to fight? 😭
+
+I'm kiddinggg. But I hope you're smiling a little now.
+
+Also, remember that you have a boyfriend who is probably somewhere doing something stupid right now. So there's that.
+
+I don't really have some deep motivational speech prepared for you. I just wanted to remind you that you're allowed to be silly, laugh at stupid things and have a good time even when life gets annoying.
+
+Now go drink some water or something. I love you, idiot.`,sign:""},
+
+{emoji:"🎉",label:"When something good happens",title:"When something good happens",body:
+`BABYYYY WHAT HAPPENEDDDD???
+
+I hope you know I wanna hear about it. Tell me everything, even the little details you think aren't important. I wanna know what happened, how you felt, what you were thinking, EVERYTHING.
+
+I'm genuinely happy whenever something good happens to you. I hope you're proud of yourself too, because you deserve to enjoy your wins instead of immediately worrying about what's next.
+
+Wish I could celebrate with you in person right now. But for now, I'M CELEBRATING FROM AUCKLAND WOOOOO 😭❤️`,sign:""}
+];
+
+var grid=document.getElementById('grid'),modal=document.getElementById('modal'),cur=0,last=null;
+var read={};try{read=JSON.parse(localStorage.getItem('pauie-read')||'{}')}catch(e){}
+
+letters.forEach(function(l,i){
+  var b=document.createElement('button');
+  b.className='card'+(read[i]?' read':'');
+  b.style.setProperty('--i',i);
+  b.style.setProperty('--r',((i%3-1)*1.5)+'deg');
+  b.setAttribute('aria-label','Open letter: '+l.label);
+  b.innerHTML='<span class="env"><span class="fold"></span><span class="flap"></span><span class="seal"></span></span><span class="lbl"></span>';
+  b.querySelector('.seal').textContent=l.emoji;
+  b.querySelector('.lbl').textContent=l.label;
+  b.addEventListener('click',function(){last=b;show(i)});
+  grid.appendChild(b);
+});
+
+function show(i){
+  cur=i;var l=letters[i];
+  document.getElementById('le').textContent=l.emoji;
+  document.getElementById('lt').textContent=l.title;
+  var lb=document.getElementById('lb');lb.innerHTML='';
+  l.body.split('\n\n').forEach(function(t){var p=document.createElement('p');p.textContent=t;lb.appendChild(p)});
+  document.getElementById('ls').textContent=l.sign?'— '+l.sign:'';
+  document.getElementById('ct').textContent=(i+1)+' of '+letters.length;
+  document.getElementById('prev').disabled=(i===0);
+  document.getElementById('next').disabled=(i===letters.length-1);
+  var was=modal.classList.contains('on');
+  modal.classList.add('on');modal.scrollTop=0;
+  if(was){var p=modal.querySelector('.paper');p.style.animation='none';void p.offsetWidth;p.style.animation=''}
+  document.body.style.overflow='hidden';
+  grid.children[i].classList.add('read');read[i]=1;
+  try{localStorage.setItem('pauie-read',JSON.stringify(read))}catch(e){}
+  document.getElementById('close').focus();
+}
+function closeIt(){modal.classList.remove('on');document.body.style.overflow='';if(last)last.focus()}
+document.getElementById('close').addEventListener('click',closeIt);
+modal.addEventListener('click',function(e){if(e.target===modal)closeIt()});
+document.getElementById('prev').addEventListener('click',function(){if(cur>0)show(cur-1)});
+document.getElementById('next').addEventListener('click',function(){if(cur<letters.length-1)show(cur+1)});
+document.addEventListener('keydown',function(e){
+  if(!modal.classList.contains('on'))return;
+  if(e.key==='Escape')closeIt();
+  if(e.key==='ArrowLeft'&&cur>0)show(cur-1);
+  if(e.key==='ArrowRight'&&cur<letters.length-1)show(cur+1);
+});
+</script>
+</body>
+</html>
